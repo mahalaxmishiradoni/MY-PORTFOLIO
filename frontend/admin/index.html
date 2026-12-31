@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- ============================================================
+       SIDEBAR
+  ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-title">Portfolio <span>Admin</span></div>
+      <div class="sidebar-logo-sub">Management Dashboard</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a href="#" data-page="overview" class="active">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+
+      <div class="nav-section-label">Content</div>
+      <a href="#" data-page="profile">
+        <span class="nav-icon">👤</span> Profile
+      </a>
+      <a href="#" data-page="skills">
+        <span class="nav-icon">⚡</span> Skills
+      </a>
+      <a href="#" data-page="projects">
+        <span class="nav-icon">💻</span> Projects
+      </a>
+      <a href="#" data-page="experience">
+        <span class="nav-icon">💼</span> Experience
+      </a>
+      <a href="#" data-page="education">
+        <span class="nav-icon">🎓</span> Education
+      </a>
+      <a href="#" data-page="certificates">
+        <span class="nav-icon">🏆</span> Certificates
+      </a>
+      <a href="#" data-page="achievements">
+        <span class="nav-icon">⭐</span> Achievements
+      </a>
+
+      <div class="nav-section-label">Communications</div>
+      <a href="#" data-page="messages">
+        <span class="nav-icon">✉️</span> Messages
+        <span class="badge" id="unread-badge" style="display:none">0</span>
+      </a>
+
+      <div class="nav-section-label">Settings</div>
+      <a href="#" data-page="settings">
+        <span class="nav-icon">⚙️</span> Settings
+      </a>
+      <a href="../index.html" target="_blank">
+        <span class="nav-icon">🌐</span> View Portfolio
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <strong id="sidebar-username">Admin</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+      <button class="btn-logout" id="btn-logout">🚪 Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="topbar-mobile-btn" id="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="topbar-left">
+          <h1 id="topbar-title">Dashboard</h1>
+        </div>
+      </div>
+      <div>
+        <span style="font-size:.82rem;color:var(--text-muted)">Portfolio CMS</span>
+      </div>
+    </div>
+
+    <!-- Page content -->
+    <div class="admin-content">
+
+      <!-- ======================= OVERVIEW ======================= -->
+      <div class="admin-page active" id="page-overview">
+        <div class="stats-grid" id="stats-grid">
+          <!-- filled by JS -->
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Quick Actions</h2></div>
+          <div class="card-body">
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <button class="btn btn-primary" onclick="navigate('projects')">➕ Add Project</button>
+              <button class="btn btn-outline" onclick="navigate('certificates')">📜 Add Certificate</button>
+              <button class="btn btn-outline" onclick="navigate('skills')">⚡ Manage Skills</button>
+              <button class="btn btn-outline" onclick="navigate('profile')">👤 Edit Profile</button>
+              <button class="btn btn-outline" onclick="navigate('messages')">✉️ View Messages</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= PROFILE ======================== -->
+      <div class="admin-page" id="page-profile">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+
+          <!-- Photo & resume -->
+          <div class="card">
+            <div class="card-header"><h2>Profile Photo</h2></div>
+            <div class="card-body">
+              <div class="img-preview-wrap" id="photo-preview">
+                <div class="placeholder-text">📷 No photo uploaded</div>
+              </div>
+              <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" style="margin-bottom:10px;width:100%">
+              <div class="form-hint">JPG, PNG or WebP · max 10 MB</div>
+              <div class="alert" id="photo-alert"></div>
+              <button class="btn btn-primary btn-block" id="btn-upload-photo" style="margin-top:10px">
+                📤 Upload Photo
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2>Resume</h2></div>
+            <div class="card-body">
+              <div class="img-preview-wrap" id="resume-preview" style="font-size:3rem">
+                <div class="placeholder-text">📄 No resume uploaded</div>
+              </div>
+              <input type="file" id="resume-file" accept="application/pdf" style="margin-bottom:10px;width:100%">
+              <div class="form-hint">PDF only · max 10 MB</div>
+              <div class="alert" id="resume-alert"></div>
+              <button class="btn btn-primary btn-block" id="btn-upload-resume" style="margin-top:10px">
+                📤 Upload Resume
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Profile info form -->
+        <div class="card" style="margin-top:24px">
+          <div class="card-header"><h2>Profile Information</h2></div>
+          <div class="card-body">
+            <div class="alert" id="profile-alert"></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" id="p-full_name" placeholder="Mahalaxmi Raju Shiradoni">
+              </div>
+              <div class="form-group">
+                <label>Professional Title</label>
+                <input type="text" class="form-control" id="p-professional_title" placeholder="Aspiring Full-Stack Developer">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Short Introduction (Hero Section)</label>
+              <input type="text" class="form-control" id="p-introduction" placeholder="One-line introduction…">
+            </div>
+            <div class="form-group">
+              <label>About Me (About Section)</label>
+              <textarea class="form-control" id="p-about_me" rows="5" placeholder="Detailed about me text…"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control" id="p-email" placeholder="mahalaxmi@example.com">
+              </div>
+              <div class="form-group">
+                <label>LinkedIn URL</label>
+                <input type="url" class="form-control" id="p-linkedin_url" placeholder="https://linkedin.com/in/…">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>GitHub URL</label>
+              <input type="url" class="form-control" id="p-github_url" placeholder="https://github.com/…">
+            </div>
+            <button class="btn btn-primary" id="btn-save-profile">💾 Save Profile</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= SKILLS ========================= -->
+      <div class="admin-page" id="page-skills">
+        <div class="section-toolbar">
+          <h2>Skills Management</h2>
+          <button class="btn btn-primary" id="btn-add-skill">➕ Add Skill</button>
+        </div>
+        <div class="alert" id="skills-alert"></div>
+        <div class="card">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table id="skills-table">
+                <thead>
+                  <tr>
+                    <th>Skill</th><th>Category</th><th>Order</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="skills-tbody"></tbody>
+              </table>
+              <div class="loading" id="skills-loading"><div class="spinner"></div> Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= PROJECTS ======================= -->
+      <div class="admin-page" id="page-projects">
+        <div class="section-toolbar">
+          <h2>Projects</h2>
+          <button class="btn btn-primary" id="btn-add-project">➕ Add Project</button>
+        </div>
+        <div class="alert" id="projects-alert"></div>
+        <div class="card">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Screenshot</th><th>Name</th><th>Technologies</th><th>Featured</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projects-tbody"></tbody>
+              </table>
+              <div class="loading" id="projects-loading"><div class="spinner"></div> Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= EXPERIENCE ===================== -->
+      <div class="admin-page" id="page-experience">
+        <div class="section-toolbar">
+          <h2>Experience</h2>
+          <button class="btn btn-primary" id="btn-add-exp">➕ Add Experience</button>
+        </div>
+        <div class="alert" id="exp-alert"></div>
+        <div class="card">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Organisation</th><th>Position</th><th>Location</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="exp-tbody"></tbody>
+              </table>
+              <div class="loading" id="exp-loading"><div class="spinner"></div> Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= EDUCATION ====================== -->
+      <div class="admin-page" id="page-education">
+        <div class="section-toolbar">
+          <h2>Education</h2>
+          <button class="btn btn-primary" id="btn-add-edu">➕ Add Education</button>
+        </div>
+        <div class="alert" id="edu-alert"></div>
+        <div class="card">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Degree</th><th>Institution</th><th>Grade</th><th>Year</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="edu-tbody"></tbody>
+              </table>
+              <div class="loading" id="edu-loading"><div class="spinner"></div> Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= CERTIFICATES =================== -->
+      <div class="admin-page" id="page-certificates">
+        <div class="section-toolbar">
+          <h2>Certificates</h2>
+          <button class="btn btn-primary" id="btn-add-cert">➕ Add Certificate</button>
+        </div>
+        <div class="alert" id="cert-alert"></div>
+        <div class="card">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Preview</th><th>Title</th><th>Organisation</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="cert-tbody"></tbody>
+              </table>
+              <div class="loading" id="cert-loading"><div class="spinner"></div> Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= ACHIEVEMENTS =================== -->
+      <div class="admin-page" id="page-achievements">
+        <div class="section-toolbar">
+          <h2>Achievements</h2>
+          <button class="btn btn-primary" id="btn-add-ach">➕ Add Achievement</button>
+        </div>
+        <div class="alert" id="ach-alert"></div>
+        <div class="card">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Title</th><th>Description</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="ach-tbody"></tbody>
+              </table>
+              <div class="loading" id="ach-loading"><div class="spinner"></div> Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= MESSAGES ======================= -->
+      <div class="admin-page" id="page-messages">
+        <div class="section-toolbar">
+          <h2>Contact Messages</h2>
+          <span id="msg-count-label" style="color:var(--text-muted);font-size:.88rem"></span>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>From</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="msgs-tbody"></tbody>
+              </table>
+              <div class="loading" id="msgs-loading"><div class="spinner"></div> Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= SETTINGS ======================= -->
+      <div class="admin-page" id="page-settings">
+        <div class="card" style="max-width:480px">
+          <div class="card-header"><h2>Change Password</h2></div>
+          <div class="card-body">
+            <div class="alert" id="pwd-alert"></div>
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" class="form-control" id="s-current-pwd" placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" class="form-control" id="s-new-pwd" placeholder="••••••••">
+              <div class="form-hint">Minimum 6 characters</div>
+            </div>
+            <div class="form-group">
+              <label>Confirm New Password</label>
+              <input type="password" class="form-control" id="s-confirm-pwd" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary" id="btn-change-pwd">🔒 Change Password</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-main -->
+</div><!-- /admin-layout -->
+
+<!-- ================================================================
+     MODALS
+================================================================ -->
+
+<!-- Skill Modal -->
+<div class="modal-overlay" id="skill-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="skill-modal-title">Add Skill</h3>
+      <button class="modal-close" data-close="skill-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="skill-id">
+      <div class="form-group">
+        <label>Skill Name <span class="required">*</span></label>
+        <input type="text" class="form-control" id="skill-name" placeholder="e.g. React.js">
+      </div>
+      <div class="form-group">
+        <label>Category <span class="required">*</span></label>
+        <select class="form-control" id="skill-category">
+          <option value="">Select category…</option>
+          <option>Programming Languages</option>
+          <option>Frontend</option>
+          <option>Backend</option>
+          <option>Database</option>
+          <option>Tools</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Display Order</label>
+        <input type="number" class="form-control" id="skill-order" value="0" min="0">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="skill-modal">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-skill">Save Skill</button>
+    </div>
+  </div>
+</div>
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="project-modal">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-header">
+      <h3 id="project-modal-title">Add Project</h3>
+      <button class="modal-close" data-close="project-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="project-id">
+      <div class="form-group">
+        <label>Project Name <span class="required">*</span></label>
+        <input type="text" class="form-control" id="proj-name" placeholder="e.g. Bharat Land Research Portal">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" id="proj-desc" rows="3" placeholder="Brief project description…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Project Highlights <span class="form-hint">(press Enter to add each)</span></label>
+        <div class="tags-input-wrap" id="highlights-wrap">
+          <input type="text" id="highlights-input" placeholder="Type a highlight and press Enter…">
+        </div>
+        <input type="hidden" id="proj-highlights" value="[]">
+      </div>
+      <div class="form-group">
+        <label>Technologies Used <span class="form-hint">(press Enter to add each)</span></label>
+        <div class="tags-input-wrap" id="tech-wrap">
+          <input type="text" id="tech-input" placeholder="Type a technology and press Enter…">
+        </div>
+        <input type="hidden" id="proj-technologies" value="[]">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>GitHub URL</label>
+          <input type="url" class="form-control" id="proj-github" placeholder="https://github.com/…">
+        </div>
+        <div class="form-group">
+          <label>Live Demo URL (optional)</label>
+          <input type="url" class="form-control" id="proj-demo" placeholder="https://…">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Featured?</label>
+          <select class="form-control" id="proj-featured">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Display Order</label>
+          <input type="number" class="form-control" id="proj-order" value="0" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Project Screenshot</label>
+        <div class="img-preview-wrap" id="proj-img-preview">
+          <div class="placeholder-text">🖼️ No screenshot uploaded</div>
+        </div>
+        <input type="file" id="proj-screenshot" accept="image/jpeg,image/png,image/webp">
+        <div class="form-hint">JPG, PNG or WebP · max 10 MB</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="project-modal">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-project">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="modal-overlay" id="cert-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="cert-modal-title">Add Certificate</h3>
+      <button class="modal-close" data-close="cert-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="cert-id">
+      <div class="form-group">
+        <label>Certificate Title <span class="required">*</span></label>
+        <input type="text" class="form-control" id="cert-title" placeholder="e.g. Frontend Development">
+      </div>
+      <div class="form-group">
+        <label>Issuing Organisation</label>
+        <input type="text" class="form-control" id="cert-org" placeholder="e.g. Seminarroom Education Pvt. Ltd.">
+      </div>
+      <div class="form-group">
+        <label>Completion Date</label>
+        <input type="date" class="form-control" id="cert-date">
+      </div>
+      <div class="form-group">
+        <label>Certificate File <span class="form-hint">(JPG, PNG, PDF)</span></label>
+        <div class="img-preview-wrap" id="cert-file-preview">
+          <div class="placeholder-text">📜 No file uploaded</div>
+        </div>
+        <input type="file" id="cert-file" accept="image/jpeg,image/png,image/webp,application/pdf">
+        <div class="form-hint">Leave blank to keep existing file when editing.</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="cert-modal">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-cert">Save Certificate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Experience Modal -->
+<div class="modal-overlay" id="exp-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="exp-modal-title">Add Experience</h3>
+      <button class="modal-close" data-close="exp-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="exp-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Organisation <span class="required">*</span></label>
+          <input type="text" class="form-control" id="exp-org" placeholder="Nighan2 Labs Pvt. Ltd.">
+        </div>
+        <div class="form-group">
+          <label>Position <span class="required">*</span></label>
+          <input type="text" class="form-control" id="exp-pos" placeholder="Full Stack Development Intern">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" class="form-control" id="exp-loc" placeholder="Athani, India">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Start Date</label>
+          <input type="date" class="form-control" id="exp-start">
+        </div>
+        <div class="form-group">
+          <label>End Date</label>
+          <input type="date" class="form-control" id="exp-end">
+          <div class="form-hint">Leave blank if currently working</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="exp-current" style="margin-right:6px">
+          Currently Working Here
+        </label>
+      </div>
+      <div class="form-group">
+        <label>Description Points <span class="form-hint">(press Enter)</span></label>
+        <div class="tags-input-wrap" id="exp-desc-wrap" style="flex-direction:column;align-items:flex-start">
+          <input type="text" id="exp-desc-input" placeholder="Add a description point and press Enter…" style="width:100%">
+        </div>
+        <input type="hidden" id="exp-desc-hidden" value="[]">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="exp-modal">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-exp">Save Experience</button>
+    </div>
+  </div>
+</div>
+
+<!-- Education Modal -->
+<div class="modal-overlay" id="edu-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="edu-modal-title">Add Education</h3>
+      <button class="modal-close" data-close="edu-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edu-id">
+      <div class="form-group">
+        <label>Degree / Course <span class="required">*</span></label>
+        <input type="text" class="form-control" id="edu-degree" placeholder="Bachelor of Computer Applications (BCA)">
+      </div>
+      <div class="form-group">
+        <label>Institution <span class="required">*</span></label>
+        <input type="text" class="form-control" id="edu-inst" placeholder="KLE's SSMS BCA College">
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" class="form-control" id="edu-loc" placeholder="Athani, Karnataka">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Grade Type</label>
+          <select class="form-control" id="edu-grade-type">
+            <option value="CGPA">CGPA</option>
+            <option value="Percentage">Percentage</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Grade Value</label>
+          <input type="text" class="form-control" id="edu-grade-val" placeholder="8.89 or 93.33%">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Start Year</label>
+          <input type="number" class="form-control" id="edu-start-yr" placeholder="2024" min="1990" max="2050">
+        </div>
+        <div class="form-group">
+          <label>End Year</label>
+          <input type="number" class="form-control" id="edu-end-yr" placeholder="2027" min="1990" max="2050">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="edu-current" style="margin-right:6px">
+            Currently Enrolled
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Display Order</label>
+          <input type="number" class="form-control" id="edu-order" value="0" min="0">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="edu-modal">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-edu">Save Education</button>
+    </div>
+  </div>
+</div>
+
+<!-- Achievement Modal -->
+<div class="modal-overlay" id="ach-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="ach-modal-title">Add Achievement</h3>
+      <button class="modal-close" data-close="ach-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ach-id">
+      <div class="form-group">
+        <label>Title <span class="required">*</span></label>
+        <input type="text" class="form-control" id="ach-title" placeholder="e.g. 1st Prize in Hackathon">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="form-control" id="ach-desc" rows="3" placeholder="More details about this achievement…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Display Order</label>
+        <input type="number" class="form-control" id="ach-order" value="0" min="0">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="ach-modal">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-ach">Save Achievement</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message Detail Modal -->
+<div class="modal-overlay" id="msg-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Message</h3>
+      <button class="modal-close" data-close="msg-modal">✕</button>
+    </div>
+    <div class="modal-body" id="msg-modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="msg-modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Dialog -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <h3 id="confirm-title">Delete Record</h3>
+    <p id="confirm-message">This action cannot be undone. Are you sure?</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahalaxmi Raju Shiradoni – Full-Stack Developer</title>
+  <meta name="description" content="Personal portfolio of Mahalaxmi Raju Shiradoni, Aspiring Full-Stack Developer and BCA student.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-logo">M<span>.</span>Shiradoni</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+    <button class="nav-mobile-btn" aria-label="Toggle menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Left content -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Available for Opportunities
+        </div>
+
+        <h1 class="hero-name fade-up">
+          <span data-profile="full_name">Mahalaxmi Raju Shiradoni</span>
+        </h1>
+
+        <div class="hero-title fade-up fade-up-delay-1" data-profile="professional_title">
+          Aspiring Full-Stack Developer
+        </div>
+
+        <p class="hero-intro fade-up fade-up-delay-2" data-profile="introduction">
+          Passionate about building meaningful digital experiences through technology, creativity and continuous learning.
+        </p>
+
+        <div class="hero-actions fade-up fade-up-delay-3">
+          <a href="#projects" class="btn btn-primary btn-lg">View My Projects</a>
+          <a href="#" id="btn-download-resume" class="btn btn-outline btn-lg" target="_blank" rel="noopener">
+            📄 Download Resume
+          </a>
+          <a href="#contact" class="btn btn-ghost btn-lg">Contact Me</a>
+        </div>
+
+        <div class="hero-social fade-up fade-up-delay-3">
+          <a href="#" data-profile="linkedin_url" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="#" data-profile="github_url" target="_blank" rel="noopener" class="social-icon" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: profile photo -->
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-ring">
+          <div class="hero-photo-inner">
+            <img data-profile="photo" src="" alt="Profile Photo" style="display:none">
+            <div class="hero-photo-placeholder">👤</div>
+          </div>
+        </div>
+        <div class="hero-photo-badge">
+          <span class="icon">🎓</span>
+          <div>
+            <div style="font-size:.7rem;color:var(--text-muted);font-weight:500">Currently</div>
+            <div style="font-size:.82rem">BCA Student</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     ABOUT
+================================================================ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Photo column -->
+      <div class="about-image-col reveal">
+        <div class="about-photo-frame">
+          <div class="about-photo-placeholder">👩‍💻</div>
+        </div>
+        <div class="about-accent-card">
+          <div class="label">Current CGPA</div>
+          <div class="value">8.89</div>
+        </div>
+      </div>
+
+      <!-- Text column -->
+      <div class="about-content reveal">
+        <span class="section-label">About Me</span>
+        <h2>Passionate Developer, Lifelong Learner</h2>
+
+        <p data-profile="about_me">
+          I am Mahalaxmi Raju Shiradoni, a BCA student at KLE's SSMS BCA College, Athani,
+          with a strong passion for full-stack software development. I am continuously building
+          my skills in frontend and backend development, database management, and modern web
+          technologies.
+        </p>
+
+        <p>
+          I believe in learning by doing — through academic projects, internships, and
+          self-driven development. My goal is to become a proficient full-stack developer who
+          creates meaningful, user-friendly digital solutions.
+        </p>
+
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon">🎓</div>
+            <div class="highlight-text">
+              <strong>BCA Student</strong>
+              <span>CGPA 8.89 · Graduating 2027</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">💼</div>
+            <div class="highlight-text">
+              <strong>Intern</strong>
+              <span>Nighan2 Labs Pvt. Ltd.</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🏆</div>
+            <div class="highlight-text">
+              <strong>Hackathon Winner</strong>
+              <span>1st Prize · College Level</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🛠️</div>
+            <div class="highlight-text">
+              <strong>MERN Stack</strong>
+              <span>Full-Stack Developer</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#projects" class="btn btn-primary">View My Projects</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SKILLS
+================================================================ -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Technical Skills</span>
+      <h2>Tools &amp; Technologies</h2>
+      <p>Technologies I work with and continue to learn.</p>
+    </div>
+    <div class="skills-grid" id="skills-grid">
+      <div class="loading"><div class="spinner"></div> Loading skills…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PROJECTS
+================================================================ -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Projects</span>
+      <h2>What I've Built</h2>
+      <p>Hands-on projects that demonstrate my technical skills and problem-solving ability.</p>
+    </div>
+    <div class="projects-grid" id="projects-grid">
+      <div class="loading"><div class="spinner"></div> Loading projects…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     EXPERIENCE
+================================================================ -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Experience</span>
+      <h2>Internship &amp; Work</h2>
+      <p>Practical experience that complements my academic learning.</p>
+    </div>
+    <div class="timeline" id="experience-timeline">
+      <div class="loading"><div class="spinner"></div> Loading experience…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     EDUCATION
+================================================================ -->
+<section id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Education</span>
+      <h2>Academic Background</h2>
+      <p>A strong academic foundation built on consistent hard work.</p>
+    </div>
+    <div class="education-grid" id="education-grid">
+      <div class="loading"><div class="spinner"></div> Loading education…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CERTIFICATIONS & ACHIEVEMENTS
+================================================================ -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Certifications</span>
+      <h2>Certificates &amp; Achievements</h2>
+      <p>Professional certifications and recognition for academic and competitive performance.</p>
+    </div>
+
+    <div class="cert-grid" id="cert-grid">
+      <div class="loading"><div class="spinner"></div> Loading certificates…</div>
+    </div>
+
+    <!-- Achievements subsection -->
+    <div style="margin-top:60px">
+      <div class="section-header reveal" style="margin-bottom:32px">
+        <span class="section-label">Achievements</span>
+        <h2>Accomplishments</h2>
+      </div>
+      <div class="achievements-list" id="achievements-list">
+        <div class="loading"><div class="spinner"></div> Loading achievements…</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     CONTACT
+================================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Contact</span>
+      <h2>Get In Touch</h2>
+      <p>Have a question or opportunity? I'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-wrapper">
+
+      <!-- Info -->
+      <div class="contact-info reveal">
+        <h3>Let's Connect</h3>
+        <p>
+          I'm open to internship opportunities, collaborative projects, and conversations about technology.
+          Feel free to reach out through any channel below.
+        </p>
+        <div class="contact-links">
+          <a class="contact-link-item" href="#" data-profile="linkedin_url" target="_blank" rel="noopener">
+            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-text">
+              <strong>LinkedIn</strong>
+              <span>Connect with me</span>
+            </div>
+          </a>
+          <a class="contact-link-item" href="#" data-profile="github_url" target="_blank" rel="noopener">
+            <div class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </div>
+            <div class="contact-link-text">
+              <strong>GitHub</strong>
+              <span>View my code</span>
+            </div>
+          </a>
+          <a class="contact-link-item" href="mailto:" data-profile="email">
+            <div class="contact-link-icon">✉️</div>
+            <div class="contact-link-text">
+              <strong>Email</strong>
+              <span data-profile="email">mahalaxmi@example.com</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form reveal" id="contact-form">
+        <div class="alert"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" placeholder="Rahul Sharma" autocomplete="name">
+            <div class="form-error" id="err-name"></div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="rahul@example.com" autocomplete="email">
+            <div class="form-error" id="err-email"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Internship opportunity / Project collaboration">
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" placeholder="Tell me about the opportunity or question…" rows="5"></textarea>
+          <div class="form-error" id="err-message"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">
+          Send Message ✉️
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Mahalaxmi <span>Shiradoni</span></div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+        <a href="admin/index.html" style="color:rgba(255,255,255,.35);font-size:.8rem">Admin</a>
+      </div>
+      <p class="footer-copy">© 2025 Mahalaxmi Raju Shiradoni. Built with 💙 using FastAPI + HTML/CSS/JS.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-to-top" aria-label="Back to top">↑</button>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
